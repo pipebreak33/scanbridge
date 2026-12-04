@@ -1,0 +1,32 @@
+[package]
+name = "scanbridge"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+egui = "0.37"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tiff", "gif"] }
+tiff = "0.11"
+rfd = "0.15"
+arboard = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+dirs = "7"
+flate2 = "1"
+base64 = "0.22"
+
+# Windows Server inside Remote Desktop often has no usable OpenGL: draw with DirectX 12
+# (including its software renderer) there, with OpenGL kept as a fallback.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wgpu", "persistence"] }
+raw-window-handle = "0.6"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30"
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3

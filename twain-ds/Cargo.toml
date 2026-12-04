@@ -1,0 +1,19 @@
+[package]
+name = "scanbridge_ds"
+version = "1.0.0"
+edition = "2021"
+description = "ScanBridge scanner driver (TWAIN data source): lets programs such as Microsoft Access scan through ScanBridge."
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+tiff = "0.11"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+
+[profile.release]
+opt-level = "s"
+
+# Its own build, separate from the main program.
+[workspace]

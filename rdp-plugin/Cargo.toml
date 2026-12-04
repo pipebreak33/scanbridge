@@ -1,0 +1,18 @@
+[package]
+name = "scanbridge_rdp"
+version = "1.0.0"
+edition = "2021"
+description = "ScanBridge plugin for Remote Desktop apps: carries the scanner link inside the Remote Desktop connection."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+
+# Its own build, separate from the main program.
+[workspace]
