@@ -91,3 +91,7 @@ The output is `dist/windows/ScanBridge.exe` (the driver is embedded in it) and
 
 If no scanner shows up, ScanBridge explains why in red under the scanner list. The driver writes a
 log to `%APPDATA%\ScanBridge\twain.log` in the user's server session.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -2,6 +2,7 @@
 name = "scanbridge"
 version = "1.0.0"
 edition = "2021"
+license = "MIT"
 
 [dependencies]
 eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "persistence"] }
